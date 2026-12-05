@@ -14,6 +14,7 @@ header{position:sticky;top:0;z-index:2;background:var(--head);color:var(--cream)
 h1{margin:0;font:400 1.6rem Oswald,Impact,sans-serif}
 .top a{margin-left:auto;color:var(--cream);font-size:.9rem}.top a+a{margin-left:0}
 .top small{color:#d9c8ab}
+.lk{font:inherit;font-size:.9rem;color:var(--cream);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;white-space:nowrap}
 input{display:block;width:100%;max-width:760px;margin:10px auto 8px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;max-width:760px;margin:0 auto}
 .chips button{font:inherit;font-size:.85rem;padding:4px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
@@ -46,17 +47,60 @@ summary .a{color:var(--mute);font-size:.9rem}
 #none{color:var(--mute);text-align:center;margin-top:30px}
 select{display:block;width:100%;max-width:760px;margin:0 auto 8px;padding:9px 12px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}
 a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#ly{position:fixed;z-index:3;right:0;top:var(--ht,0px);bottom:0;width:var(--ls,380px);display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-left:1px solid var(--line);box-shadow:-3px 0 10px rgba(0,0,0,.25)}
+#ly[hidden]{display:none}
+#ly.col{width:36px}
+.lyh{position:absolute;left:-6px;top:0;bottom:0;width:12px;cursor:ew-resize;touch-action:none}
+#ly.col .lyh{display:none}
+.lytab{display:none;flex:1;border:0;background:var(--head);color:var(--cream);font:600 .9rem Oswald,Impact,sans-serif;letter-spacing:.08em;cursor:pointer;writing-mode:vertical-rl}
+#ly.col .lytab{display:block}
+#ly.col .lybody{display:none}
+.lybody{display:flex;flex-direction:column;flex:1;min-height:0;padding:8px 10px 10px}
+.lyr1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lyi{font:600 .72rem ui-monospace,Menlo,Consolas,monospace;color:var(--mute);white-space:nowrap}
+.lyname{margin:6px 0 2px;font-weight:650;line-height:1.25}.lyname span{font-weight:400;color:var(--mute);font-size:.9rem;margin-left:6px}
+.lyctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:4px 0 8px;font-size:.8rem;color:var(--mute)}
+.lyctl>span{display:flex;align-items:center;gap:4px}
+#ly button[data-act]:not(.lytab),#lysave{font:inherit;font-size:.85rem;padding:2px 9px;border-radius:7px;border:1px solid var(--line);background:var(--cream);color:var(--ink);cursor:pointer}
+#lyta{flex:1;min-height:0;width:100%;resize:none;font:var(--lz,18px)/1.5 "Roboto Slab",Georgia,serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--cream);color:var(--ink)}
+.lysv{display:flex;align-items:center;gap:10px;margin-top:8px;min-height:30px}
+#lymsg{font-size:.85rem;color:var(--acc);font-weight:600}#lymsg.err{color:#8a2b1a}
+body.lyo{padding-right:var(--ls,380px)}
+body.lyc{padding-right:40px}
+@media (max-width:899px){
+#ly{top:auto;left:0;width:auto;height:var(--ls,380px);border-left:0;border-top:1px solid var(--line);box-shadow:0 -3px 10px rgba(0,0,0,.25)}
+#ly.col{width:auto;height:40px}
+.lyh{left:0;right:0;top:-6px;bottom:auto;width:auto;height:12px;cursor:ns-resize}
+#ly.col .lytab{writing-mode:horizontal-tb}
+body.lyo{padding-right:0;padding-bottom:var(--ls,380px)}
+body.lyc{padding-right:0;padding-bottom:44px}
+}
 </style>
 </head>
 <body>
 <header>
-  <div class="top"><h1>Chordbook</h1><small id="count"></small><a href="../scales/index.html">Scales &amp; notes</a><a id="back" href="../index.html">Back to recipebook</a></div>
+  <div class="top"><h1>Chordbook</h1><small id="count"></small><a href="../scales/index.html">Scales &amp; notes</a><a id="back" href="../index.html">Back to recipebook</a><button class="lk" id="lyx" type="button">Export lyrics</button><button class="lk" id="lyim" type="button">Import lyrics</button><input type="file" id="lyf" accept=".json,application/json" style="display:none"><small id="lystat" role="status"></small></div>
   <input id="q" type="search" placeholder="Search song or artist" aria-label="Search song or artist">
   <select id="amp" aria-label="Same amp setup"></select>
   <div class="chips" id="chips"></div>
 </header>
 <main id="list"></main>
 <p id="none" hidden>No songs match.</p>
+<aside id="ly" hidden aria-label="Lyrics">
+  <div class="lyh" id="lyh" title="Drag to resize"></div>
+  <button class="lytab" data-act="tog" aria-label="Open lyrics">Lyrics</button>
+  <div class="lybody">
+    <div class="lyr1"><span class="lyi" id="lyi"></span><button data-act="tog" aria-label="Collapse lyrics">Collapse</button></div>
+    <div class="lyname"><b id="lyn"></b><span id="lya"></span></div>
+    <div class="lyctl">
+      <span>Zoom <button data-act="z-" aria-label="Smaller text">A−</button><button data-act="z+" aria-label="Larger text">A+</button></span>
+      <span>Size <button data-act="s-" aria-label="Smaller panel">−</button><button data-act="s+" aria-label="Larger panel">+</button></span>
+      <button data-act="reset">Reset</button>
+    </div>
+    <textarea id="lyta" placeholder="Paste your own lyrics for this song here. Saved on this device only." aria-label="Lyrics" spellcheck="false"></textarea>
+    <div class="lysv"><button id="lysave" type="button">Save lyrics</button><span id="lymsg" role="status"></span></div>
+  </div>
+</aside>
 
 <!-- SONG DATA: edit/add entries here only. One song per line. vol/tone = guitar knobs; gain/tre/bass and optional avol = amp knobs. -->
 <script type="application/json" id="songs">
@@ -305,6 +349,70 @@ document.getElementById('q').oninput=apply;amp.onchange=apply;apply();
 list.onclick=e=>{const a=e.target.closest('a[data-go]');if(!a)return;e.preventDefault();const c=cards[+a.dataset.go];
   if(c.hidden){document.getElementById('q').value='';amp.value='';cur=0;[...chips.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==0));apply()}
   c.open=true;c.style.scrollMarginTop=document.querySelector('header').offsetHeight+8+'px';c.scrollIntoView({behavior:'smooth',block:'start'})};
+/* LYRICS PANEL: defaults below. Tell Claude new numbers to change them. size = panel width (px; height on phones), zoom = lyrics font size (px). */
+(()=>{
+const DEF={size:380,zoom:18,open:false};
+const $=id=>document.getElementById(id);
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
+let ui={...DEF};try{ui={...DEF,...JSON.parse(get('cb-ui')||'{}')}}catch(e){}
+const mq=matchMedia('(max-width:899px)'),ly=$('ly'),ta=$('lyta'),hd=$('lyh');
+const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),saveUi=()=>set('cb-ui',JSON.stringify(ui)),lk=s=>'cb-ly:'+s.t+'|'+s.a;
+let cur=-1;const opened=[];
+function layout(){
+  const nar=mq.matches,show=!ly.hidden;
+  ui.size=Math.round(clamp(ui.size,240,Math.max(240,(nar?innerHeight*.8:innerWidth*.6))));
+  ui.zoom=clamp(ui.zoom,10,64);
+  const r=document.documentElement.style;
+  r.setProperty('--ls',ui.size+'px');r.setProperty('--lz',ui.zoom+'px');r.setProperty('--ht',document.querySelector('header').offsetHeight+'px');
+  ly.classList.toggle('col',!ui.open);
+  document.body.classList.toggle('lyo',show&&ui.open);document.body.classList.toggle('lyc',show&&!ui.open);
+  $('lyi').textContent='Size '+ui.size+'px · Zoom '+ui.zoom+'px';
+}
+function showSong(i){cur=i;const s=S[i];ly.hidden=false;$('lyn').textContent=s.t;$('lya').textContent=s.a;ta.value=get(lk(s))||'';layout()}
+list.addEventListener('toggle',e=>{const i=cards.indexOf(e.target);if(i<0)return;const k=opened.indexOf(i);if(k>-1)opened.splice(k,1);
+  if(e.target.open){opened.push(i);showSong(i)}
+  else if(opened.length){if(cur===i)showSong(opened[opened.length-1])}
+  else{cur=-1;ly.hidden=true;layout()}},true);
+const msg=$('lymsg');let mt;const flash=(m,bad)=>{msg.textContent=m;msg.className=bad?'err':'';clearTimeout(mt);mt=setTimeout(()=>msg.textContent='',4000)};
+function saveLy(){if(cur<0)return false;const k=lk(S[cur]),v=ta.value.trim()?ta.value:'';put(k,v);put('cb-lyt:'+k.slice(6),Date.now());return get(k)===v}
+ta.addEventListener('input',()=>{saveLy();msg.textContent=''});
+$('lysave').onclick=()=>{if(cur<0)return;const ok=saveLy();flash(ok?(ta.value.trim()?'Saved ✓ '+S[cur].t+' · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'Lyrics cleared for '+S[cur].t):"Couldn't save. Browser storage may be full or blocked",!ok)};
+ta.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();$('lysave').click()}});
+ly.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='z-')ui.zoom-=2;else if(a==='z+')ui.zoom+=2;else if(a==='s-')ui.size-=40;else if(a==='s+')ui.size+=40;
+  else if(a==='reset'){ui.size=DEF.size;ui.zoom=DEF.zoom}else if(a==='tog')ui.open=!ui.open;
+  saveUi();layout()});
+hd.onpointerdown=e=>{e.preventDefault();hd.setPointerCapture(e.pointerId)};
+hd.onpointermove=e=>{if(!hd.hasPointerCapture(e.pointerId))return;ui.size=mq.matches?innerHeight-e.clientY:innerWidth-e.clientX;layout()};
+hd.onpointerup=saveUi;
+addEventListener('resize',layout);layout();
+/* LYRICS BACKUP / SYNC: export & import (merge, newest edit wins, never deletes) + auto-load of lyrics.json beside this page */
+const stat=$('lystat');let tm;const say=m=>{stat.textContent=m;clearTimeout(tm);tm=setTimeout(()=>stat.textContent='',7000)};
+try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('cb-ly:')&&localStorage.getItem('cb-lyt:'+k.slice(6))===null)put('cb-lyt:'+k.slice(6),Date.now())}}catch(e){}
+function merge(inc){let add=0,upd=0,keep=0;
+  for(const [k,v] of Object.entries(inc||{})){if(!v||typeof v.text!=='string'||!k)continue;
+    const ts=+v.ts||0,lt=get('cb-ly:'+k),lts=+get('cb-lyt:'+k)||0;
+    if(lt===null){put('cb-ly:'+k,v.text);put('cb-lyt:'+k,ts);if(v.text)add++}
+    else if(lt===v.text){if(ts>lts)put('cb-lyt:'+k,ts)}
+    else if(ts>lts){put('cb-ly:'+k,v.text);put('cb-lyt:'+k,ts);upd++}
+    else keep++}
+  if(cur>-1&&document.activeElement!==ta)ta.value=get(lk(S[cur]))||'';
+  return {add,upd,keep}}
+$('lyx').onclick=()=>{const songs={};
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k.startsWith('cb-ly:'))continue;const id=k.slice(6),j=id.lastIndexOf('|');
+    songs[id]={t:id.slice(0,j),a:id.slice(j+1),text:localStorage.getItem(k)||'',ts:+localStorage.getItem('cb-lyt:'+id)||0}}}catch(e){}
+  const n=Object.values(songs).filter(x=>x.text).length;if(!n){say('No lyrics to export yet');return}
+  const blob=new Blob([JSON.stringify({app:'chordbook-lyrics',v:1,exported:new Date().toISOString(),songs},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lyrics.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  say('Exported '+n+' song'+(n>1?'s':'')+' as lyrics.json')};
+$('lyim').onclick=()=>$('lyf').click();
+$('lyf').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||j.app!=='chordbook-lyrics'||typeof j.songs!=='object')throw 0;
+    const m=merge(j.songs);say('Imported: '+m.add+' new, '+m.upd+' updated, '+m.keep+' kept (yours was newer)')}
+    catch(x){say("That file isn't a chordbook lyrics export")}};r.readAsText(f)};
+fetch('lyrics.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.app==='chordbook-lyrics'&&j.songs){const m=merge(j.songs);if(m.add+m.upd)say('Lyrics synced: '+m.add+' new, '+m.upd+' updated')}}).catch(()=>{});
+})();
 </script>
 </body>
 </html>

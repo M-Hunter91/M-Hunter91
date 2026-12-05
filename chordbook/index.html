@@ -47,7 +47,7 @@ summary .a{color:var(--mute);font-size:.9rem}
 #none{color:var(--mute);text-align:center;margin-top:30px}
 select{display:block;width:100%;max-width:760px;margin:0 auto 8px;padding:9px 12px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}
 a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-#ly{position:fixed;z-index:3;right:0;top:var(--ht,0px);bottom:0;width:var(--ls,380px);display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-left:1px solid var(--line);box-shadow:-3px 0 10px rgba(0,0,0,.25)}
+#ly{position:fixed;z-index:3;right:0;top:0;bottom:0;width:var(--ls,380px);display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-left:3px solid var(--acc);box-shadow:-3px 0 10px rgba(0,0,0,.3)}
 #ly[hidden]{display:none}
 #ly.col{width:36px}
 .lyh{position:absolute;left:-6px;top:0;bottom:0;width:12px;cursor:ew-resize;touch-action:none}
@@ -55,10 +55,10 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
 .lytab{display:none;flex:1;border:0;background:var(--head);color:var(--cream);font:600 .9rem Oswald,Impact,sans-serif;letter-spacing:.08em;cursor:pointer;writing-mode:vertical-rl}
 #ly.col .lytab{display:block}
 #ly.col .lybody{display:none}
-.lybody{display:flex;flex-direction:column;flex:1;min-height:0;padding:8px 10px 10px}
-.lyr1{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.lyi{font:600 .72rem ui-monospace,Menlo,Consolas,monospace;color:var(--mute);white-space:nowrap}
-.lyname{margin:6px 0 2px;font-weight:650;line-height:1.25}.lyname span{font-weight:400;color:var(--mute);font-size:.9rem;margin-left:6px}
+.lybody{display:flex;flex-direction:column;flex:1;min-height:0;padding:0 10px 10px}
+.lyr1{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 -10px;padding:12px 10px 10px;background:var(--head);color:var(--cream);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.lyi{font:600 .72rem ui-monospace,Menlo,Consolas,monospace;color:#d9c8ab;white-space:nowrap}
+.lyname{margin:12px 0 2px;font-weight:650;line-height:1.25}.lyname span{font-weight:400;color:var(--mute);font-size:.9rem;margin-left:6px}
 .lyctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:4px 0 8px;font-size:.8rem;color:var(--mute)}
 .lyctl>span{display:flex;align-items:center;gap:4px}
 #ly button[data-act]:not(.lytab),#lysave{font:inherit;font-size:.85rem;padding:2px 9px;border-radius:7px;border:1px solid var(--line);background:var(--cream);color:var(--ink);cursor:pointer}
@@ -68,7 +68,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
 body.lyo{padding-right:var(--ls,380px)}
 body.lyc{padding-right:40px}
 @media (max-width:899px){
-#ly{top:auto;left:0;width:auto;height:var(--ls,380px);border-left:0;border-top:1px solid var(--line);box-shadow:0 -3px 10px rgba(0,0,0,.25)}
+#ly{top:auto;left:0;width:auto;height:var(--ls,380px);border-left:0;border-top:3px solid var(--acc);box-shadow:0 -3px 10px rgba(0,0,0,.25)}
 #ly.col{width:auto;height:40px}
 .lyh{left:0;right:0;top:-6px;bottom:auto;width:auto;height:12px;cursor:ns-resize}
 #ly.col .lytab{writing-mode:horizontal-tb}

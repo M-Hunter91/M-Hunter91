@@ -62,9 +62,50 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
 .lyctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:4px 0 8px;font-size:.8rem;color:var(--mute)}
 .lyctl>span{display:flex;align-items:center;gap:4px}
 #ly button[data-act]:not(.lytab),#lysave{font:inherit;font-size:.85rem;padding:2px 9px;border-radius:7px;border:1px solid var(--line);background:var(--cream);color:var(--ink);cursor:pointer}
-#lyta{flex:1;min-height:0;width:100%;resize:none;font:var(--lz,18px)/1.5 "Roboto Slab",Georgia,serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--cream);color:var(--ink)}
+.lybtn{font:inherit;font-size:.85rem;padding:2px 9px;border-radius:7px;border:1px solid var(--line);background:var(--cream);color:var(--ink);cursor:pointer}
+.lytools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.lyb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:5px 8px;margin-bottom:6px;border:1px solid var(--line);border-radius:8px;background:var(--accbg);min-height:34px}
+.lyb .lbl{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:650}
+.pg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px}
+.pg code{padding:1px 7px;border-radius:6px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font:600 .85rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;text-transform:none}
+.pg i{color:var(--mute);font-style:normal}
+#lyview,#lyedit{flex:1;min-height:0;overflow:auto;position:relative;border:1px solid var(--line);border-radius:8px;background:var(--cream);padding:0 10px}
+#lyview[hidden],#lyedit[hidden]{display:none}
+#lyview section h4{position:sticky;top:0;z-index:1;margin:0;padding:7px 0 5px;background:var(--cream);display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:650;border-bottom:1px solid var(--line)}
+.lyalt{display:inline-flex;align-items:center;gap:6px;letter-spacing:0;text-transform:none;font-weight:400}.lyalt>i{font-style:normal;font-size:.75rem;color:var(--acc)}
+.lyalt .pg code{background:var(--acc);border-color:var(--acc);color:var(--cream)}
+.lyt{white-space:pre-wrap;font:var(--lz,18px)/1.5 "Roboto Slab",Georgia,serif;padding:6px 0 14px;color:var(--ink)}
+.lysec{padding:10px 0;border-bottom:1px solid var(--line)}
+.lysh{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+#lyedit input.lysn{flex:1;margin:0;max-width:none;padding:5px 8px;font-size:.9rem;border-radius:8px}
+#lyedit textarea{width:100%;resize:vertical;font:var(--lz,18px)/1.5 "Roboto Slab",Georgia,serif;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+#lyedit>.lybtn{margin:10px 0}
+dialog{border:2px solid var(--acc);border-radius:12px;background:var(--card);color:var(--ink);padding:14px 16px;width:min(560px,calc(100% - 24px))}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 8px;font:400 1.3rem Oswald,Impact,sans-serif}
+dialog input,dialog select{max-width:none;margin:6px 0}
+.lypt{width:100%;resize:vertical;font:.95rem/1.4 "Roboto Slab",Georgia,serif;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--cream);color:var(--ink)}
+.dact{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:10px}
+.dbtn{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--cream);color:var(--ink);cursor:pointer}.dbtn.pri{background:var(--acc);border-color:var(--acc);color:var(--cream)}
+.lyaddrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.lyaddrow select{flex:1 1 130px;margin:6px 0}.lyaddrow input{flex:2 1 150px}
+.lyar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:4px 0;border-bottom:1px solid var(--line)}.lyar b{min-width:84px}
 .lysv{display:flex;align-items:center;gap:10px;margin-top:8px;min-height:30px}
 #lymsg{font-size:.85rem;color:var(--acc);font-weight:600}#lymsg.err{color:#8a2b1a}
+.ch code{cursor:pointer}
+.lytabs{display:flex;gap:6px;margin:8px 0 6px}
+.lytabs button{font:inherit;font-size:.85rem;padding:3px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.lytabs button[aria-pressed=true]{background:var(--cream);border-color:var(--acc);font-weight:600}
+.lyv{display:flex;flex-direction:column;flex:1;min-height:0}.lyv[hidden]{display:none}
+#lyv2{overflow:auto}
+.chn{font-size:.82rem;color:var(--mute);margin:2px 0 8px}
+.chchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chchips button{display:flex;flex-direction:column;align-items:center;padding:4px 6px 3px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:600 .85rem ui-monospace,Menlo,Consolas,monospace}
+.chchips button[aria-pressed=true]{background:var(--cream);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.chh{margin:0 0 2px;font-size:1.05rem;font-weight:650}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;padding-bottom:6px}
+.chgrid figure{margin:0;text-align:center;background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:6px 4px}
+.chgrid figcaption{font-size:.78rem;color:var(--mute)}
+.cd{stroke:var(--ink);fill:none;display:block;margin:0 auto}.cd text{fill:var(--ink);stroke:none;font-family:ui-monospace,Menlo,Consolas,monospace}.cd .dt{fill:var(--acc);stroke:none}
 body.lyo{padding-right:var(--ls,380px)}
 body.lyc{padding-right:40px}
 @media (max-width:899px){
@@ -92,15 +133,38 @@ body.lyc{padding-right:0;padding-bottom:44px}
   <div class="lybody">
     <div class="lyr1"><span class="lyi" id="lyi"></span><button data-act="tog" aria-label="Collapse lyrics">Collapse</button></div>
     <div class="lyname"><b id="lyn"></b><span id="lya"></span></div>
+    <div class="lytabs" role="group" aria-label="Panel view"><button type="button" data-tab="lyrics" aria-pressed="true">Lyrics</button><button type="button" data-tab="chords" aria-pressed="false">Chords</button></div>
+    <div class="lyv" id="lyv1">
     <div class="lyctl">
       <span>Zoom <button data-act="z-" aria-label="Smaller text">A−</button><button data-act="z+" aria-label="Larger text">A+</button></span>
       <span>Size <button data-act="s-" aria-label="Smaller panel">−</button><button data-act="s+" aria-label="Larger panel">+</button></span>
       <button data-act="reset">Reset</button>
     </div>
-    <textarea id="lyta" placeholder="Paste your own lyrics for this song here. Saved on this device only." aria-label="Lyrics" spellcheck="false"></textarea>
+    <div class="lytools"><button type="button" class="lybtn" id="lyedt" data-ly="edit">Edit</button><button type="button" class="lybtn" data-ly="paste">Paste song</button><button type="button" class="lybtn" data-ly="chords">Chords…</button></div>
+    <div class="lyb" id="lyb"></div>
+    <div id="lyview"></div>
+    <div id="lyedit" hidden></div>
     <div class="lysv"><button id="lysave" type="button">Save lyrics</button><span id="lymsg" role="status"></span></div>
+    </div>
+    <div class="lyv" id="lyv2" hidden></div>
   </div>
 </aside>
+<datalist id="lysug"><option value="Intro"><option value="Verse 1"><option value="Verse 2"><option value="Verse 3"><option value="Pre-Chorus"><option value="Chorus"><option value="Bridge"><option value="Solo"><option value="Interlude"><option value="Outro"></datalist>
+<dialog id="lyd1" aria-label="Paste a whole song">
+  <h3>Paste a whole song</h3>
+  <textarea id="lypaste" class="lypt" rows="12" spellcheck="false" placeholder="Paste lyrics here. Lines like [Chorus] split it into sections."></textarea>
+  <p class="chn" id="lyprev"></p>
+  <div class="dact"><button type="button" class="dbtn" id="lyd1c">Cancel</button><button type="button" class="dbtn" id="lyd1a">Add to end</button><button type="button" class="dbtn pri" id="lyd1r">Replace lyrics</button></div>
+</dialog>
+<dialog id="lyd2" aria-label="Chord progressions">
+  <h3>Chord progressions</h3>
+  <label class="chn" for="lypm">Main progression, always shown above the lyrics</label>
+  <input id="lypm" placeholder="Em Bm C Am" autocomplete="off">
+  <p class="chn">Optional: add a different progression for one kind of section. It shows next to every section of that kind, and the main one stays visible everywhere.</p>
+  <div id="lyal"></div>
+  <div class="lyaddrow"><select id="lyas" aria-label="Section"></select><input id="lyap" placeholder="A G Bm D" autocomplete="off" aria-label="Alternate progression"><button type="button" class="dbtn" id="lyaa">Add</button></div>
+  <div class="dact"><button type="button" class="dbtn pri" id="lyd2x">Done</button></div>
+</dialog>
 
 <!-- SONG DATA: edit/add entries here only. One song per line. vol/tone = guitar knobs; gain/tre/bass and optional avol = amp knobs. -->
 <script type="application/json" id="songs">
@@ -351,11 +415,11 @@ list.onclick=e=>{const a=e.target.closest('a[data-go]');if(!a)return;e.preventDe
   c.open=true;c.style.scrollMarginTop=document.querySelector('header').offsetHeight+8+'px';c.scrollIntoView({behavior:'smooth',block:'start'})};
 /* LYRICS PANEL: defaults below. Tell Claude new numbers to change them. size = panel width (px; height on phones), zoom = lyrics font size (px). */
 (()=>{
-const DEF={size:380,zoom:18,open:false};
+const DEF={size:380,zoom:18,open:false,tab:'lyrics'};
 const $=id=>document.getElementById(id);
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
 let ui={...DEF};try{ui={...DEF,...JSON.parse(get('cb-ui')||'{}')}}catch(e){}
-const mq=matchMedia('(max-width:899px)'),ly=$('ly'),ta=$('lyta'),hd=$('lyh');
+const mq=matchMedia('(max-width:899px)'),ly=$('ly'),hd=$('lyh');
 const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),saveUi=()=>set('cb-ui',JSON.stringify(ui)),lk=s=>'cb-ly:'+s.t+'|'+s.a;
 let cur=-1;const opened=[];
@@ -367,18 +431,17 @@ function layout(){
   r.setProperty('--ls',ui.size+'px');r.setProperty('--lz',ui.zoom+'px');r.setProperty('--ht',document.querySelector('header').offsetHeight+'px');
   ly.classList.toggle('col',!ui.open);
   document.body.classList.toggle('lyo',show&&ui.open);document.body.classList.toggle('lyc',show&&!ui.open);
-  $('lyi').textContent='Size '+ui.size+'px · Zoom '+ui.zoom+'px';
+  $('lyi').textContent='Size '+ui.size+'px · Zoom '+ui.zoom+'px';syncTabs();
 }
-function showSong(i){cur=i;const s=S[i];ly.hidden=false;$('lyn').textContent=s.t;$('lya').textContent=s.a;ta.value=get(lk(s))||'';layout()}
+function showSong(i){cur=i;const s=S[i];ly.hidden=false;$('lyn').textContent=s.t;$('lya').textContent=s.a;editing=false;loadM(s);drawLy();drawChords();layout()}
 list.addEventListener('toggle',e=>{const i=cards.indexOf(e.target);if(i<0)return;const k=opened.indexOf(i);if(k>-1)opened.splice(k,1);
   if(e.target.open){opened.push(i);showSong(i)}
   else if(opened.length){if(cur===i)showSong(opened[opened.length-1])}
   else{cur=-1;ly.hidden=true;layout()}},true);
 const msg=$('lymsg');let mt;const flash=(m,bad)=>{msg.textContent=m;msg.className=bad?'err':'';clearTimeout(mt);mt=setTimeout(()=>msg.textContent='',4000)};
-function saveLy(){if(cur<0)return false;const k=lk(S[cur]),v=ta.value.trim()?ta.value:'';put(k,v);put('cb-lyt:'+k.slice(6),Date.now());return get(k)===v}
-ta.addEventListener('input',()=>{saveLy();msg.textContent=''});
-$('lysave').onclick=()=>{if(cur<0)return;const ok=saveLy();flash(ok?(ta.value.trim()?'Saved ✓ '+S[cur].t+' · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'Lyrics cleared for '+S[cur].t):"Couldn't save. Browser storage may be full or blocked",!ok)};
-ta.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();$('lysave').click()}});
+const persist=()=>{if(cur<0)return false;const k=lk(S[cur]),v=serM();put(k,v);put('cb-lyt:'+k.slice(6),Date.now());return get(k)===v};
+$('lysave').onclick=()=>{if(cur<0)return;const ok=persist(),has=serM()!=='';flash(ok?(has?'Saved ✓ '+S[cur].t+' · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'Lyrics cleared for '+S[cur].t):"Couldn't save. Browser storage may be full or blocked",!ok)};
+ly.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&!ly.hidden&&!$('lyv1').hidden){e.preventDefault();$('lysave').click()}});
 ly.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
   if(a==='z-')ui.zoom-=2;else if(a==='z+')ui.zoom+=2;else if(a==='s-')ui.size-=40;else if(a==='s+')ui.size+=40;
   else if(a==='reset'){ui.size=DEF.size;ui.zoom=DEF.zoom}else if(a==='tog')ui.open=!ui.open;
@@ -386,6 +449,135 @@ ly.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)ret
 hd.onpointerdown=e=>{e.preventDefault();hd.setPointerCapture(e.pointerId)};
 hd.onpointermove=e=>{if(!hd.hasPointerCapture(e.pointerId))return;ui.size=mq.matches?innerHeight-e.clientY:innerWidth-e.clientX;layout()};
 hd.onpointerup=saveUi;
+
+/* LYRICS MODEL: sections, one main chord progression, optional alternates per section type. Stored as JSON text in the same key, so export/import/sync keep working. */
+let M={main:'',alts:{},secs:[]},editing=false;
+const tk=n=>String(n).toLowerCase().replace(/[^a-z]/g,''),tn=n=>String(n).replace(/[\s\d:.\-]+$/,'').trim()||String(n);
+const COMMON=['Intro','Verse','Pre-Chorus','Chorus','Bridge','Solo','Interlude','Outro'];
+const typeName=k=>{const x=M.secs.find(z=>tk(z.n)===k);return x?tn(x.n):(COMMON.find(c=>tk(c)===k)||k)};
+function loadM(s){const raw=get(lk(s))||'';M={main:'',alts:{},secs:[]};
+  if(raw.startsWith('{"v":2')){try{const j=JSON.parse(raw);M={main:String(j.main||''),alts:(j.alts&&typeof j.alts==='object')?j.alts:{},secs:(Array.isArray(j.secs)?j.secs:[]).map(x=>({n:String(x.n||''),t:String(x.t||'')}))};return}catch(e){}}
+  if(raw.trim())M.secs=[{n:'Lyrics',t:raw}]}
+const serM=()=>(!M.main.trim()&&!Object.keys(M.alts).length&&M.secs.every(x=>!x.t.trim()))?'':JSON.stringify({v:2,main:M.main,alts:M.alts,secs:M.secs});
+const prog=t=>'<span class="pg">'+String(t||'').trim().split(/[\s,]+/).filter(Boolean).map(x=>/^[-–—>→|]+$/.test(x)?'<i>→</i>':'<code>'+esc(x)+'</code>').join('')+'</span>';
+function drawBar(){$('lyb').innerHTML='<span class="lbl">Main</span>'+(M.main.trim()?prog(M.main):'<span class="chn" style="margin:0">no progression yet. Tap Chords… to add one</span>')}
+function drawView(){const v=$('lyview');
+  if(!M.secs.length){v.innerHTML='<p class="chn" style="padding-top:8px">No lyrics yet. Tap Paste song to sort a whole song automatically, or Edit to add sections one at a time.</p>';return}
+  v.innerHTML=M.secs.map(x=>{const a=M.alts[tk(x.n)];return `<section><h4><span>${esc(x.n||'Untitled')}</span>${a?`<span class="lyalt"><i>${esc(tn(x.n))} chords</i>${prog(a)}</span>`:''}</h4><div class="lyt">${esc(x.t)}</div></section>`}).join('')}
+function drawEdit(){const e=$('lyedit');
+  e.innerHTML=M.secs.map((x,i)=>`<div class="lysec" data-i="${i}"><div class="lysh"><input class="lysn" list="lysug" value="${esc(x.n)}" placeholder="Section name" aria-label="Section name"><button type="button" class="lybtn" data-sa="up" aria-label="Move up">↑</button><button type="button" class="lybtn" data-sa="dn" aria-label="Move down">↓</button><button type="button" class="lybtn" data-sa="rm">Delete</button></div><textarea class="lyst" rows="${Math.min(12,Math.max(4,(x.t.match(/\n/g)||[]).length+2))}" spellcheck="false" aria-label="Section lyrics" placeholder="Paste or type this section's lyrics">${esc(x.t)}</textarea></div>`).join('')+'<button type="button" class="lybtn" id="lyadd">+ Add section</button>'}
+function drawLy(){drawBar();$('lyview').hidden=editing;$('lyedit').hidden=!editing;$('lyedt').textContent=editing?'Done':'Edit';if(editing)drawEdit();else drawView()}
+$('lyedit').addEventListener('input',e=>{const sec=e.target.closest('.lysec');if(!sec)return;const x=M.secs[+sec.dataset.i];if(!x)return;
+  if(e.target.classList.contains('lysn'))x.n=e.target.value;else if(e.target.classList.contains('lyst'))x.t=e.target.value;persist();msg.textContent=''});
+$('lyedit').addEventListener('click',e=>{if(e.target.id==='lyadd'){M.secs.push({n:'',t:''});drawEdit();persist();const n=$('lyedit').querySelectorAll('.lysn');n[n.length-1].focus();return}
+  const b=e.target.closest('[data-sa]');if(!b)return;const i=+b.closest('.lysec').dataset.i,a=b.dataset.sa;
+  if(a==='rm')M.secs.splice(i,1);else{const j=a==='up'?i-1:i+1;if(j<0||j>=M.secs.length)return;[M.secs[i],M.secs[j]]=[M.secs[j],M.secs[i]]}
+  persist();drawEdit()});
+function parseSong(raw){const lines=raw.replace(/\r/g,'').split('\n'),out={secs:[],main:'',alts:{},junk:0,ign:0};
+  const CH=/^[A-G][#b]?(?:maj|min|dim|aug|sus|add|m|M|\+|°)?\d{0,2}(?:(?:sus|add|maj|b|#)\d{1,2})?(?:\/[A-G][#b]?)?$/,
+    allCh=t=>{const w=t.trim().split(/\s+/);return w.length>0&&w.length<=12&&w.every(x=>CH.test(x))};
+  let cur=null,skip=false;
+  const open=n=>{cur={n,t:[]};out.secs.push(cur)};
+  for(const ln of lines){const t=ln.trim();
+    const h=/^\[(.+?)\]$/.exec(t);if(h){skip=false;open(h[1].split(':')[0].trim());continue}
+    if(/^you might also like$/i.test(t)){skip=true;out.junk++;continue}
+    if(skip){out.junk++;continue}
+    if(/^\d*\s*embed$/i.test(t)||/^see .+ live$/i.test(t)||/^get tickets/i.test(t)){out.junk++;continue}
+    const lab=/^(.+?)\s+[-–—:]\s+(.+)$/.exec(t);
+    if(lab&&allCh(lab[1])&&!allCh(lab[2])){const k=tk(lab[2].replace(/\bonly\b/i,''));if(k){out.alts[k]=lab[1].trim().replace(/\s+/g,' ');continue}}
+    if(t&&allCh(t)){if(!out.main)out.main=t.replace(/\s+/g,' ');else out.ign++;continue}
+    if(!cur){if(!t)continue;open(null)}
+    cur.t.push(ln.replace(/\s+$/,''))}
+  out.secs.forEach(x=>{while(x.t.length&&!x.t[0].trim())x.t.shift();while(x.t.length&&!x.t[x.t.length-1].trim())x.t.pop();x.t=x.t.join('\n')});
+  out.secs=out.secs.filter(x=>x.t.trim());
+  const first=out.secs.find(x=>x.n===null);
+  if(first){const ns=out.secs.map(x=>x.n||'');first.n=ns.some(n=>/^verse\s*1$/i.test(n))?'Intro':ns.some(n=>/^verse/i.test(n))?'Verse 1':'Lyrics'}
+  return out}
+const d1=$('lyd1'),pt=$('lypaste'),pv=$('lyprev');let parsed=null;
+const sumP=p=>!p.secs.length&&!p.main?'Nothing to sort yet.':p.secs.length+' section'+(p.secs.length===1?'':'s')+(p.secs.length?' ('+[...new Set(p.secs.map(x=>x.n))].join(', ')+')':'')+' · main chords: '+(p.main||'none found')+(Object.keys(p.alts).length?' · alternates: '+Object.entries(p.alts).map(([k,v])=>typeName(k)+' '+v).join('; '):'')+(p.junk?' · removed '+p.junk+' extra line'+(p.junk===1?'':'s'):'')+(p.ign?' · ignored '+p.ign+' more chord line'+(p.ign===1?'':'s'):'');
+pt.addEventListener('input',()=>{parsed=parseSong(pt.value);pv.textContent=sumP(parsed)});
+function applyP(add){if(!parsed||(!parsed.secs.length&&!parsed.main))return;if(!add)M.secs=[];M.secs.push(...parsed.secs);if(parsed.main)M.main=parsed.main;Object.assign(M.alts,parsed.alts);
+  editing=false;persist();drawLy();d1.close();flash('Sorted into '+parsed.secs.length+' section'+(parsed.secs.length===1?'':'s')+' ✓')}
+$('lyd1r').onclick=()=>applyP(false);$('lyd1a').onclick=()=>applyP(true);$('lyd1c').onclick=()=>d1.close();
+const d2=$('lyd2');
+function drawAlts(){const ks=Object.keys(M.alts);$('lyal').innerHTML=ks.length?ks.map(k=>`<div class="lyar"><b>${esc(typeName(k))}</b>${prog(M.alts[k])}<button type="button" class="dbtn" data-rm="${esc(k)}">Remove</button></div>`).join(''):'<p class="chn">No alternates yet.</p>';
+  const opts=[];[...M.secs.map(x=>tn(x.n)),...COMMON].forEach(n=>{if(n&&!opts.some(o=>tk(o)===tk(n)))opts.push(n)});
+  $('lyas').innerHTML=opts.map(n=>`<option value="${esc(tk(n))}">${esc(n)}</option>`).join('')}
+$('lypm').addEventListener('input',e=>{M.main=e.target.value;persist();drawBar()});
+$('lyaa').onclick=()=>{const v=$('lyap').value.trim().replace(/\s+/g,' '),k=$('lyas').value;if(!k)return;if(v)M.alts[k]=v;else delete M.alts[k];$('lyap').value='';persist();drawAlts();if(!editing)drawView()};
+$('lyal').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;delete M.alts[b.dataset.rm];persist();drawAlts();if(!editing)drawView()});
+$('lyd2x').onclick=()=>d2.close();
+ly.addEventListener('click',e=>{const b=e.target.closest('[data-ly]');if(!b||cur<0)return;const a=b.dataset.ly;
+  if(a==='edit'){editing=!editing;drawLy()}
+  else if(a==='paste'){pt.value='';parsed=null;pv.textContent='Lines like [Chorus] split the song into sections. A line of chords on its own becomes the main progression, and one like A G Bm D - prechorus only becomes an alternate for that section type.';d1.showModal();pt.focus()}
+  else if(a==='chords'){$('lypm').value=M.main;$('lyap').value='';drawAlts();d2.showModal()}});
+
+/* CHORDS TAB: diagrams are searched on the fly (standard tuning, up to 4 variations per chord), so any chord name in the book gets shapes */
+const LET='CDEFGAB',LPC=[0,2,4,5,7,9,11],OPEN=[4,9,2,7,11,4];
+const QT={'':[[0,4,7],[]],m:[[0,3,7],[]],'5':[[0,7],[]],'7':[[0,4,10],[7]],maj7:[[0,4,11],[7]],m7:[[0,3,10],[7]],mmaj7:[[0,3,11],[7]],sus4:[[0,5,7],[]],sus2:[[0,2,7],[]],'7sus4':[[0,5,10],[7]],'7sus2':[[0,2,10],[7]],dim:[[0,3,6],[]],dim7:[[0,3,6,9],[]],m7b5:[[0,3,6,10],[]],aug:[[0,4,8],[]],'6':[[0,4,9],[7]],m6:[[0,3,9],[7]],add9:[[0,4,2],[7]],madd9:[[0,3,2],[7]],'9':[[0,4,10,2],[7]],m9:[[0,3,10,2],[7]],maj9:[[0,4,11,2],[7]],m11:[[0,3,10,5],[7,2]],'13':[[0,4,10,9],[7,2]]};
+const QA={M7:'maj7',Maj7:'maj7','Δ':'maj7',min:'m','-':'m',mM7:'mmaj7','+':'aug'};
+const DEG={0:0,2:1,3:2,4:2,5:3,6:4,7:4,8:4,9:5,10:6,11:6};
+const shCache=new Map();
+const pcOf=(l,a)=>(LPC[LET.indexOf(l)]+(a==='#'?1:a==='b'?-1:0)+12)%12;
+const ord=n=>n+(['th','st','nd','rd'][n%100>10&&n%100<14?0:n%10<4?n%10:0]);
+function parseCh(n){const m=/^([A-G])([#b]?)(.*?)(?:\/([A-G])([#b]?))?$/.exec(n);if(!m)return null;const q=QA[m[3]]||m[3];if(!QT[q])return null;
+  return{l:m[1],q,root:pcOf(m[1],m[2]),bass:m[4]?pcOf(m[4],m[5]):null,bn:m[4]?m[4]+m[5]:null}}
+function spell(c,iv){const d=(c.q==='dim7'&&iv===9)?6:DEG[iv],li=(LET.indexOf(c.l)+d)%7;let df=(((c.root+iv)%12-LPC[li])%12+12)%12;if(df>6)df-=12;
+  return LET[li]+(df>0?'#'.repeat(df):df<0?'b'.repeat(-df):'')}
+function shapes(name){if(shCache.has(name))return shCache.get(name);const c=parseCh(name);const out=c?findShapes(c):null;shCache.set(name,out);return out}
+function findShapes(c){
+  const [req,opt]=QT[c.q],R=[...new Set(req.map(i=>(c.root+i)%12))],A=new Set([...req,...opt].map(i=>(c.root+i)%12)),
+    bass=c.bass==null?c.root:c.bass,need=c.q==='5'?3:4,seen=new Set(),all=[];
+  const test=v=>{const key=v.join(',');if(seen.has(key))return;seen.add(key);
+    if(v.filter(x=>x>=0).length<need)return;
+    const pcs=new Set(v.map((f,s)=>f<0?-1:(OPEN[s]+f)%12));if(!R.every(p=>pcs.has(p)))return;
+    const fs=[];v.forEach((f,s)=>{if(f>0)fs.push(s)});
+    let fingers=0,barre=false,full=false,mn=0,mx=0;
+    if(fs.length){mn=Math.min(...fs.map(s=>v[s]));mx=Math.max(...fs.map(s=>v[s]));const at=fs.filter(s=>v[s]===mn);
+      if(at.length>=2){barre=true;for(let s=at[0];s<=at[at.length-1];s++)if(v[s]<=0)barre=false;full=barre&&at[at.length-1]-at[0]>=3}
+      fingers=(barre?1:at.length)+fs.length-at.length}
+    if(fingers>4)return;
+    const o=v.filter(x=>x===0).length,mu=v.filter(x=>x<0).length;
+    all.push({v,barre:full,fingers,pos:o>0?0:mn,score:fingers+(full?1.2:barre?.4:0)+mu*.7+(fs.length?(mx-mn)*.6:0)+(mn>0?mn*.28:-.3)-o*.15})};
+  for(let lo=0;lo<=11;lo++){
+    const hi=lo===0?4:lo+3,v=[],go=(s,first,gap)=>{
+      if(s===6){if(first>=0)test(v.slice());return}
+      if(gap){v[s]=-1;go(s+1,first,true);return}
+      const fr=[-1];if(lo===0)fr.push(0);for(let f=Math.max(lo,1);f<=hi;f++)fr.push(f);
+      for(const f of fr){
+        if(f<0){v[s]=-1;go(s+1,first,first>=0);continue}
+        const p=(OPEN[s]+f)%12;if(first<0?p!==bass:!A.has(p))continue;
+        v[s]=f;go(s+1,first<0?s:first,false)}};
+    go(0,-1,false)}
+  all.sort((a,b)=>a.score-b.score);
+  const list=[];for(const x of all){if(list.every(p=>p.barre!==x.barre||Math.abs(p.pos-x.pos)>=3))list.push(x);if(list.length===4)break}
+  list.sort((a,b)=>a.pos-b.pos||a.score-b.score);
+  list.forEach(x=>x.label=x.pos===0?(x.barre?'Open, barre':'Open'):(x.barre?'Barre · ':'')+ord(x.pos)+' fret');
+  const iv=[...req];if(opt.includes(7)&&!iv.includes(7))iv.push(7);iv.sort((a,b)=>a-b);
+  return{notes:iv.map(i=>spell(c,i)).join(' ')+(c.bn?' · bass '+c.bn:''),list}}
+
+
+const FN=s=>s.map(f=>f<0?'x':f).join(' ');
+function cdSvg(v,w){const fr=v.filter(x=>x>0),mx=fr.length?Math.max(...fr):0,mn=fr.length?Math.min(...fr):1,base=mx<=4?1:mn,X=i=>24+i*12,Y=r=>20+r*20;let g='';
+  for(let r=0;r<=4;r++)g+=`<line x1="24" x2="84" y1="${Y(r)}" y2="${Y(r)}" stroke-width="${r===0&&base===1?3.4:1}"/>`;
+  for(let i=0;i<6;i++)g+=`<line x1="${X(i)}" x2="${X(i)}" y1="20" y2="100" stroke-width="1"/>`;
+  if(fr.length){const at=v.map((f,i)=>f===mn?i:-1).filter(i=>i>=0);
+    if(at.length>=2&&at[at.length-1]-at[0]>=3&&v.slice(at[0],at[at.length-1]+1).every(f=>f>0))g+=`<rect class="dt" x="${X(at[0])-5.5}" y="${Y(mn-base)+4.5}" width="${X(at[at.length-1])-X(at[0])+11}" height="11" rx="5.5"/>`}
+  v.forEach((f,i)=>{if(f>0)g+=`<circle class="dt" cx="${X(i)}" cy="${Y(f-base)+10}" r="5.2"/>`;else if(f===0)g+=`<circle cx="${X(i)}" cy="11" r="3.3" stroke-width="1.3"/>`;else g+=`<text x="${X(i)}" y="15" font-size="11" text-anchor="middle">×</text>`});
+  if(base>1)g+=`<text x="1" y="${Y(0)+14}" font-size="10">${base}fr</text>`;
+  return `<svg class="cd" viewBox="0 0 96 106" width="${w}" role="img" aria-label="Frets, low string to high: ${FN(v)}">${g}</svg>`}
+let selCh=null;
+function syncTabs(){const c=ui.tab==='chords';$('lyv1').hidden=c;$('lyv2').hidden=!c;ly.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.tab==='chords')===c)))}
+function drawChords(){const el=$('lyv2');if(cur<0)return;const s=S[cur],names=[...new Set((s.chords||'').split(', ').filter(Boolean))];
+  if(!names.length){el.innerHTML='<p class="chn">No chords stored for this song.</p>';return}
+  if(!names.includes(selCh))selCh=names[0];
+  const cap=s.capo&&s.capo!=='None'?'Capo on '+esc(s.capo)+': these are the shapes you play, with the capo acting as the nut.':'Standard tuning (E A D G B E). Diagrams run from the low E string on the left.';
+  const sh=shapes(selCh);
+  el.innerHTML=`<p class="chn">${cap}</p><div class="chchips">${names.map(n=>{const h=shapes(n);return `<button type="button" data-ch="${esc(n)}" aria-pressed="${n===selCh}">${h&&h.list[0]?cdSvg(h.list[0].v,40):''}${esc(n)}</button>`}).join('')}</div>`
+   +`<h3 class="chh">${esc(selCh)}</h3>`+(sh?`<p class="chn">Notes: ${esc(sh.notes)}</p>`+(sh.list.length?`<div class="chgrid">${sh.list.map(x=>`<figure>${cdSvg(x.v,100)}<figcaption>${esc(x.label)}</figcaption></figure>`).join('')}</div>`:'<p class="chn">No easy shape found for this chord.</p>'):`<p class="chn">No diagrams for ${esc(selCh)} yet.</p>`)}
+$('lyv2').addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;selCh=b.dataset.ch;drawChords()});
+ly.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(!t)return;ui.tab=t.dataset.tab==='chords'?'chords':'lyrics';saveUi();if(ui.tab==='chords')drawChords();layout()});
+list.addEventListener('click',e=>{const c=e.target.closest('.ch code');if(!c)return;const i=cards.indexOf(c.closest('details'));if(i<0)return;selCh=c.textContent;ui.tab='chords';ui.open=true;saveUi();showSong(i)});
 addEventListener('resize',layout);layout();
 /* LYRICS BACKUP / SYNC: export & import (merge, newest edit wins, never deletes) + auto-load of lyrics.json beside this page */
 const stat=$('lystat');let tm;const say=m=>{stat.textContent=m;clearTimeout(tm);tm=setTimeout(()=>stat.textContent='',7000)};
@@ -397,7 +589,7 @@ function merge(inc){let add=0,upd=0,keep=0;
     else if(lt===v.text){if(ts>lts)put('cb-lyt:'+k,ts)}
     else if(ts>lts){put('cb-ly:'+k,v.text);put('cb-lyt:'+k,ts);upd++}
     else keep++}
-  if(cur>-1&&document.activeElement!==ta)ta.value=get(lk(S[cur]))||'';
+  if(cur>-1&&!editing){loadM(S[cur]);drawLy()}
   return {add,upd,keep}}
 $('lyx').onclick=()=>{const songs={};
   try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k.startsWith('cb-ly:'))continue;const id=k.slice(6),j=id.lastIndexOf('|');
